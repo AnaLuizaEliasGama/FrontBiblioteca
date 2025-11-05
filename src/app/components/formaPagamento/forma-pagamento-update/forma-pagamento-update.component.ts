@@ -29,20 +29,35 @@ export class FormaPagamentoUpdateComponent implements OnInit {
   ngOnInit(): void {
     const id = this.route.snapshot.paramMap.get('id');
     if (id) {
-      this.pagamentoService.getById(+id).subscribe((pagamento: FormaPagamento) => {
-        this.pagamento = pagamento;
+      this.pagamentoService.getById(+id).subscribe({
+        next: (pagamento: FormaPagamento) => {
+          this.pagamento = pagamento;
+        },
+        error: (e: any) => {
+          this.pagamentoService.showMessage('Erro ao carregar forma de pagamento!');
+          console.error(e);
+          this.router.navigate(['/fpagamentos']);
+        }
       });
     }
   }
 
   updatePagamento(): void {
-    this.pagamentoService.update(this.pagamento).subscribe(() => {
-      console.log('Pagamento atualizado com sucesso!');
-      this.router.navigate(['/pagamentos']);
-    });
+    if (this.pagamento.id) {
+      this.pagamentoService.update(this.pagamento).subscribe({
+        next: () => {
+          this.pagamentoService.showMessage('Forma de pagamento atualizada com sucesso!');
+          this.router.navigate(['/fpagamentos']);
+        },
+        error: (e: any) => {
+          this.pagamentoService.showMessage('Erro ao atualizar forma de pagamento!');
+          console.error(e);
+        }
+      });
+    }
   }
 
   cancel(): void {
-    this.router.navigate(['/pagamentos']);
+    this.router.navigate(['/fpagamentos']);
   }
 }

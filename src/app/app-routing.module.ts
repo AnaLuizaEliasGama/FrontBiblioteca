@@ -73,17 +73,15 @@ component: LivroCreateComponent
 },
 {
   path: "clientes",
-  component: ClienteCrudComponent, // Rota Pai
-  children: [
-    {
-      path: "create", // Rota: /clientes/create
-      component: ClienteCreateComponent
-    },
-    {
-      path: "update/:id", // Rota: /clientes/update/:id
-      component: ClienteUpdateComponent
-    }
-  ]
+  component: ClienteCrudComponent
+},
+{
+  path: "clientes/create",
+  component: ClienteCreateComponent
+},
+{
+  path: "clientes/update/:id",
+  component: ClienteUpdateComponent
 },
 
 ];

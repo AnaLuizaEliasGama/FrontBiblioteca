@@ -29,10 +29,16 @@ export class FormaPagamentoCreateComponent implements OnInit {
   }
 
   createPagamento(): void {
-    this.pagamentoService.create(this.pagamento).subscribe(() => {
-      this.pagamentoService.showMessage('Produto criado!')
-      this.router.navigate(['/fpagamentos'])
-    })
+    this.pagamentoService.create(this.pagamento).subscribe({
+      next: () => {
+        this.pagamentoService.showMessage('Forma de pagamento criada com sucesso!');
+        this.router.navigate(['/fpagamentos']);
+      },
+      error: (e: any) => {
+        this.pagamentoService.showMessage('Erro ao criar forma de pagamento!');
+        console.error(e);
+      }
+    });
   }
 
   cancel(): void {

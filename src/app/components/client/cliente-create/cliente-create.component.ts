@@ -4,41 +4,46 @@ import { ClienteService } from "../cliente.service";
 import { Component } from "@angular/core";
 
 @Component({
-  selector: 'app-cliente-create,',
+  selector: 'app-cliente-create',
   templateUrl: './cliente-create.component.html', 
   styleUrls: ['./cliente-create.component.css']
-
 })
 
 
 export class ClienteCreateComponent {
 
   cliente: Cliente = {
-    id: 0,       // Mantenha o id
-    version: 0,
     cliNome: '',
     cliCpf: '',
     cliRg: '',
     cliDataNascimento: '',
     cliSexo: '',
-    cliObservacoes: '',
-    cliAtivo: true,
-    cliDataCadastro: new Date().toISOString().split('T')[0]
+    logradouro: '',
+    numero: '',
+    complemento: '',
+    bairro: '',
+    cidade: '',
+    estado: '',
+    cep: '',
+    pais: 'Brasil',
+    telefone: '',
+    email: '',
+    whatsapp: ''
   };
 
   constructor(
-    private ClienteService: ClienteService,
+    private clienteService: ClienteService,
     private router: Router
   ) { }
 
   createCliente(): void {
-    this.ClienteService.create(this.cliente).subscribe({
-      next: (clienteSalvo) => {
-        this.ClienteService.showMessage('Cliente cadastrado com sucesso!');
+    this.clienteService.create(this.cliente).subscribe({
+      next: () => {
+        this.clienteService.showMessage('Cliente cadastrado com sucesso!');
         this.router.navigate(['/clientes']);
       },
       error: (e: any) => {
-        this.ClienteService.handleError(e);
+        this.clienteService.handleError(e);
       }
     });
   }

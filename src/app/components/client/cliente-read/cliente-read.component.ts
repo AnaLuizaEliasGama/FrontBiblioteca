@@ -10,13 +10,10 @@ import { ClientService } from '../../client.service';
   styleUrls: ['./cliente-read.component.css']
 })
 export class ClienteReadComponent implements OnInit {
-deleteCliente(arg0: any) {
-throw new Error('Method not implemented.');
-}
 
   clientes: Cliente[] = [];
 
-  displayedColumns = ['id', 'cliNome', 'cliCpf', 'cliRg', 'cliDataNascimento', 'cliSexo', 'cliAtivo', 'acoes'];
+  displayedColumns = ['id', 'cliNome', 'cliCpf', 'cliRg', 'cliDataNascimento', 'cliSexo', 'acoes'];
 
   constructor(
     private clienteService: ClienteService,
@@ -38,16 +35,12 @@ throw new Error('Method not implemented.');
     });
   }
 
-  navigateToClienteCreate(): void {
-    this.router.navigate(['/clientes/create']);
-  }
-
   editarCliente(id: number): void {
     this.router.navigate([`/clientes/update/${id}`]);
   }
 
   removerCliente(id: number): void {
-    if (confirm('Tem certeza que deseja remover este cliente?')) {
+    if (id && confirm('Tem certeza que deseja remover este cliente?')) {
       this.clienteService.delete(id).subscribe({
         next: () => {
           this.clienteService.showMessage('Cliente removido com sucesso!');

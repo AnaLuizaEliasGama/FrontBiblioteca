@@ -1,5 +1,6 @@
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Injectable } from '@angular/core';
+import { MatSnackBar } from '@angular/material/snack-bar';
 import { Observable, throwError } from 'rxjs';
 import { catchError } from 'rxjs/operators';
 import { Cliente } from './cliente.model';
@@ -9,21 +10,20 @@ import { Cliente } from './cliente.model';
 })
 export class ClienteService {
 
-  // Ajuste a URL base se o seu backend estiver em uma porta diferente
   baseUrl = "http://localhost:8080/clientes"; 
 
-  constructor(private http: HttpClient) { }
+  constructor(
+    private http: HttpClient,
+    private snackBar: MatSnackBar
+  ) { }
 
-  /**
-   * Mostra uma mensagem na UI. (Você deve substituir a lógica console.log/error pelo seu SnackBar)
-   */
   showMessage(msg: string, isError: boolean = false): void {
-    if (isError) {
-      console.error(`ERRO: ${msg}`);
-    } else {
-      console.log(`SUCESSO: ${msg}`);
-    }
-    // Substitua o console.log/error pela sua lógica de Notificação/Snackbar
+    this.snackBar.open(msg, 'X', {
+      duration: 3000,
+      horizontalPosition: "right",
+      verticalPosition: "top",
+      panelClass: isError ? ['error-snackbar'] : ['success-snackbar']
+    });
   }
 
   // --- MÉTODOS CRUD COMPLETOS (Corrigidos para resolver os novos erros) ---
@@ -66,20 +66,18 @@ export class ClienteService {
     );
   }
 
-  /**
-   * Trata erros de requisição, incluindo o erro de Concorrência (409)
-   */
   handleError(error: any): Observable<any> {
     let errorMessage = 'Ocorreu um erro desconhecido.';
 
     if (error instanceof HttpErrorResponse) {
       if (error.status === 409) {
-        // TRATAMENTO DO ERRO DE CONCORRÊNCIA
         errorMessage = 'Conflito de Atualização! Este registro foi modificado por outro usuário. Por favor, recarregue a página e tente novamente.';
       } else if (error.status === 404) {
         errorMessage = 'Recurso não encontrado.';
+      } else if (error.status === 400) {
+        errorMessage = error.error?.message || 'Dados inválidos. Verifique os campos preenchidos.';
       } else {
-        errorMessage = `Erro do Servidor (Status ${error.status}): Verifique o console do backend.`;
+        errorMessage = `Erro do Servidor (Status ${error.status}): ${error.error?.message || 'Verifique o console do backend.'}`;
       }
     }
 

@@ -26,6 +26,7 @@
         placeholder="Número de parcelas"
         [(ngModel)]="pagamento.numeroParcelas"
         name="numeroParcelas"
+        min="0"
       />
     </mat-form-field>
 
@@ -36,6 +37,7 @@
         placeholder="Dias entre parcelas"
         [(ngModel)]="pagamento.diasEntreParcelas"
         name="diasEntreParcelas"
+        min="0"
       />
     </mat-form-field>
 
@@ -54,6 +56,8 @@
         placeholder="Taxa percentual (%)"
         [(ngModel)]="pagamento.taxaPercentual"
         name="taxaPercentual"
+        step="0.01"
+        min="0"
       />
     </mat-form-field>
 

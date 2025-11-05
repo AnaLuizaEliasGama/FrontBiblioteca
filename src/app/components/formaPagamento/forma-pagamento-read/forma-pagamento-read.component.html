@@ -34,7 +34,7 @@
         <a routerLink="/fpagamentos/update/{{ row.id }}" class="edit">
           <i class="material-icons">edit</i>
         </a>
-        <a routerLink="/fpagamentos/delete/{{ row.id }}" class="delete">
+        <a (click)="deletePagamento(row.id!)" class="delete" style="cursor: pointer;">
           <i class="material-icons">delete</i>
         </a>
       </td>
